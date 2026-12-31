@@ -1,0 +1,71 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: snap-clash-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Build image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+
+  deploy:
+    name: Deploy to NAS
+    needs: image
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      NAS_HOST: ${{ secrets.NAS_HOST }}
+      NAS_USER: ${{ secrets.NAS_USER }}
+      NAS_PORT: ${{ secrets.NAS_PORT }}
+      NAS_PATH: ${{ secrets.NAS_PATH }}
+      NAS_SSH_KEY: ${{ secrets.NAS_SSH_KEY }}
+    steps:
+      - name: Pull and restart container over SSH
+        if: env.NAS_HOST != '' && env.NAS_USER != '' && env.NAS_PATH != '' && env.NAS_SSH_KEY != ''
+        run: |
+          set -euo pipefail
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$NAS_SSH_KEY" > "$HOME/.ssh/id_deploy"
+          chmod 600 "$HOME/.ssh/id_deploy"
+          PORT="${NAS_PORT:-22}"
+          ssh-keyscan -p "$PORT" -H "$NAS_HOST" >> "$HOME/.ssh/known_hosts" 2>/dev/null
+          ssh -p "$PORT" -i "$HOME/.ssh/id_deploy" "$NAS_USER@$NAS_HOST" \
+            "cd '$NAS_PATH' && docker compose pull && docker compose up -d --remove-orphans"
+
+      - name: NAS deploy skipped
+        if: env.NAS_HOST == '' || env.NAS_USER == '' || env.NAS_PATH == '' || env.NAS_SSH_KEY == ''
+        run: echo "NAS deploy secrets are not configured; image was published to GHCR only."

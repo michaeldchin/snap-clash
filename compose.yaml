@@ -1,7 +1,7 @@
 services:
   snap-clash:
+    image: ${SNAP_CLASH_IMAGE:-ghcr.io/michaeldchin/snap-clash:latest}
     build: .
-    image: snap-clash:latest
     container_name: snap-clash
     restart: unless-stopped
     ports:

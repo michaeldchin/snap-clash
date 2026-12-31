@@ -38,6 +38,8 @@ The image has no npm dependencies and runs the zero-dependency Node server.
    docker compose up -d --build
    ```
 
+   (Or pull the image built by GitHub Actions: `docker compose pull && docker compose up -d`.)
+
    It listens on port `4173`. Verify locally with `http://<nas-lan-ip>:4173`.
    To change the published port:
    `SNAP_CLASH_PORT=8080 docker compose up -d`.
@@ -74,6 +76,36 @@ Notes:
 - Photos are capped at 4 MB each, well under Cloudflare's request body limit.
 - The published port is only needed for LAN play or for a cloudflared container
   on a bridge network; remove `ports` if cloudflared shares the NAS network.
+
+## Deploy from GitHub Actions
+
+`.github/workflows/deploy.yml` builds the image on every push and pull request.
+On pushes to `main` (or a manual **workflow_dispatch**) it also:
+
+1. Pushes `ghcr.io/michaeldchin/snap-clash:latest` and a commit-SHA tag to GitHub
+   Container Registry.
+2. Optionally deploys to the NAS over SSH when repository secrets are set.
+
+Add these under **Settings → Secrets and variables → Actions** to enable the
+SSH deploy job:
+
+| Secret | Required | Purpose |
+| --- | --- | --- |
+| `NAS_HOST` | yes | SSH host/IP for the NAS reachable from GitHub runners |
+| `NAS_USER` | yes | SSH user |
+| `NAS_SSH_KEY` | yes | Private key whose public key is authorized on the NAS |
+| `NAS_PATH` | yes | Directory containing `compose.yaml`, e.g. `/volume1/docker/snap-clash` |
+| `NAS_PORT` | no | SSH port (default `22`) |
+
+The deploy command is `docker compose pull && docker compose up -d
+--remove-orphans`. If the secrets are unset, the workflow still publishes the
+image and skips the deploy step.
+
+`compose.yaml` uses `ghcr.io/michaeldchin/snap-clash:latest` by default. If the
+GHCR package is private, either make it public (GitHub → **Packages** →
+`snap-clash` → **Package settings** → **Change visibility** → **Public**) or log
+in once on the NAS with `docker login ghcr.io -u michaeldchin` using a PAT with
+`read:packages`. Override the image with `SNAP_CLASH_IMAGE=...` if needed.
 
 ## How to play
 
@@ -121,6 +153,7 @@ Notes:
 | `play.html` / `player.css` / `player.js` | Phone controller UI: join, lobby, upload composer, waiting screen, voting, champion |
 | `favicon.svg` | Game logo |
 | `Dockerfile` / `compose.yaml` | Container image and NAS deployment |
+| `.github/workflows/deploy.yml` | GitHub Actions: build/push GHCR image and optional SSH deploy |
 
 ## Notes
 
