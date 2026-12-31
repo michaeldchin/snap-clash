@@ -25,6 +25,56 @@ Then:
 
 Use a different port with `PORT=8080 npm start`.
 
+## Host on a NAS with Cloudflare Tunnel
+
+`Dockerfile` and `compose.yaml` are included for NAS hosts such as UGREEN UGOS.
+The image has no npm dependencies and runs the zero-dependency Node server.
+
+1. Clone or copy this folder onto the NAS, for example
+   `/volume1/docker/snap-clash`.
+2. Start the container:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+   It listens on port `4173`. Verify locally with `http://<nas-lan-ip>:4173`.
+   To change the published port:
+   `SNAP_CLASH_PORT=8080 docker compose up -d`.
+3. Add a Public Hostname to your existing cloudflared tunnel:
+   - **If cloudflared runs directly on the NAS** (or with host networking):
+     service `HTTP` → `localhost:4173`
+   - **If cloudflared is a Docker container on a bridge network**:
+     service `HTTP` → `<nas-lan-ip>:4173`
+
+   Or in `config.yml`:
+
+   ```yaml
+   ingress:
+     - hostname: clash.example.com
+       service: http://localhost:4173
+     - service: http_status:404
+   ```
+
+4. Open the host screen at **`https://clash.example.com`**, not the LAN IP. The
+   join link in the lobby is built from the host page's origin, so phones get
+   `https://clash.example.com/play?code=XXXX` and can join from anywhere.
+
+The server's event stream already sets `Cache-Control: no-transform` and
+`X-Accel-Buffering: no`, and sends a heartbeat every 15 seconds, so it works
+behind Cloudflare's proxy without special streaming settings.
+
+Notes:
+
+- Rooms and photos live in memory. Restarting or redeploying the container ends
+  active rooms.
+- If you enable **Cloudflare Access** on the hostname, every phone must complete
+  the Access login before joining. For a friction-free party, disable Access for
+  the game hostname or bypass `/play` and `/api`.
+- Photos are capped at 4 MB each, well under Cloudflare's request body limit.
+- The published port is only needed for LAN play or for a cloudflared container
+  on a bridge network; remove `ports` if cloudflared shares the NAS network.
+
 ## How to play
 
 1. **Create a room** on the host screen. A 4-letter room code appears.
@@ -70,9 +120,10 @@ Use a different port with `PORT=8080 npm start`.
 | `index.html` / `styles.css` / `host.js` | Host big-screen UI: landing, lobby, upload wall, bracket, live match, result overlay, champion |
 | `play.html` / `player.css` / `player.js` | Phone controller UI: join, lobby, upload composer, waiting screen, voting, champion |
 | `favicon.svg` | Game logo |
+| `Dockerfile` / `compose.yaml` | Container image and NAS deployment |
 
 ## Notes
 
-This is designed for local/LAN party play: it serves plain HTTP and keeps all
-state in memory. For public internet play you’d want to add HTTPS, persistent
-storage, and proper origin/rate-limit hardening.
+The server speaks plain HTTP and keeps all state in memory. Putting it behind a
+Cloudflare Tunnel adds HTTPS, but for a long-lived public deployment you’d still
+want persistent storage, room limits, and origin/rate-limit hardening.

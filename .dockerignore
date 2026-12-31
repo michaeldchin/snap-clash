@@ -1,0 +1,8 @@
+.git
+.github
+.test-artifacts
+.gitignore
+.dockerignore
+Dockerfile
+compose.yaml
+README.md

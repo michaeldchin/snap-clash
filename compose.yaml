@@ -1,0 +1,10 @@
+services:
+  snap-clash:
+    build: .
+    image: snap-clash:latest
+    container_name: snap-clash
+    restart: unless-stopped
+    ports:
+      - "${SNAP_CLASH_PORT:-4173}:4173"
+    environment:
+      PORT: 4173
