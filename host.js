@@ -227,7 +227,6 @@
     lastChampionId = null;
     shownResultKey = null;
     if (confetti) confetti.clear();
-    Snap.Sound.stopMusic();
     els.roomChip.hidden = true;
     els.connPill.hidden = true;
     els.roomChipCode.textContent = "ABCD";
@@ -320,7 +319,6 @@
     els.roomChip.hidden = false;
     els.roomChipCode.textContent = next.code;
 
-    if (phase !== "landing") Snap.Sound.startMusic();
     if (phase !== "champion" && confetti) confetti.clear();
     if (phase !== "match" && els.resultOverlay) els.resultOverlay.hidden = true;
 
@@ -1030,12 +1028,6 @@
     });
 
     window.addEventListener("resize", scheduleBracketLines);
-
-    const wakeAudio = () => {
-      if (state && state.phase !== "landing") Snap.Sound.startMusic();
-    };
-    document.addEventListener("pointerdown", wakeAudio);
-    document.addEventListener("keydown", wakeAudio);
   }
 
   /* ---------------------------------------------------------

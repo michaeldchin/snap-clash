@@ -256,13 +256,9 @@
     let ctx = null;
     let master = null;
     let sfxBus = null;
-    let musicBus = null;
     let noiseBuffer = null;
     let muted = false;
     try { muted = localStorage.getItem("snap-clash-muted") === "1"; } catch {}
-    let musicOn = false;
-    let musicTimer = null;
-    let musicStep = 0;
 
     function ensureCtx() {
       if (ctx) {
@@ -280,10 +276,6 @@
         sfxBus = ctx.createGain();
         sfxBus.gain.value = 0.9;
         sfxBus.connect(master);
-
-        musicBus = ctx.createGain();
-        musicBus.gain.value = 0.2;
-        musicBus.connect(master);
 
         const len = Math.floor(ctx.sampleRate * 1);
         noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -409,50 +401,6 @@
       }
     }
 
-    const BASS = [110, 87.31, 130.81, 98];
-    const ARP = [440, 523.25, 659.25, 783.99, 880, 659.25, 587.33, 523.25];
-
-    function musicTick() {
-      if (!musicOn || muted) return;
-      const c = ensureCtx();
-      if (!c) return;
-      const step = musicStep;
-      const bar = Math.floor(step / 8) % 4;
-      if (step % 4 === 0) {
-        tone(BASS[bar], { type: "triangle", dur: 0.3, vol: 0.16, when: 0.01, dest: musicBus, attack: 0.02 });
-      }
-      if (step % 8 === 6) {
-        tone(BASS[bar] * 2, { type: "triangle", dur: 0.18, vol: 0.06, when: 0.01, dest: musicBus });
-      }
-      if (step % 2 === 1) {
-        const idx = (step * 3 + bar * 2) % ARP.length;
-        tone(ARP[idx] * (bar === 1 ? 0.75 : 1), { type: "square", dur: 0.09, vol: 0.03, when: 0.01, dest: musicBus });
-      }
-      if (step % 2 === 0) noise({ dur: 0.03, vol: 0.014, freq: 7500, type: "highpass", when: 0.01, dest: musicBus });
-      if (step % 8 === 4) noise({ dur: 0.11, vol: 0.065, freq: 170, q: 1.1, type: "lowpass", when: 0.01, dest: musicBus });
-      musicStep = (step + 1) % 32;
-    }
-
-    function startMusic() {
-      const c = ensureCtx();
-      musicOn = true;
-      if (musicTimer) {
-        if (c && c.state === "suspended") c.resume().catch(() => {});
-        return;
-      }
-      try { musicTick(); } catch {}
-      musicTimer = setInterval(musicTick, 150);
-    }
-
-    function stopMusic() {
-      musicOn = false;
-      if (musicTimer) {
-        clearInterval(musicTimer);
-        musicTimer = null;
-      }
-      musicStep = 0;
-    }
-
     function setMuted(next) {
       muted = !!next;
       if (master) master.gain.value = muted ? 0 : 0.8;
@@ -461,8 +409,6 @@
 
     return {
       play,
-      startMusic,
-      stopMusic,
       setMuted,
       isMuted: () => muted
     };

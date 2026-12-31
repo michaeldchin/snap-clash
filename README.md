@@ -138,8 +138,8 @@ in once on the NAS with `docker login ghcr.io -u michaeldchin` using a PAT with
 
 - Up to **8 players** and **16 photos** per room, **3 photos** per player.
 - Refreshing the host or player page reconnects to the same room automatically.
-- Sound effects and music are synthesized with the Web Audio API; the mute toggle
-  is remembered in `localStorage`.
+- Sound effects are synthesized with the Web Audio API; the mute toggle is
+  remembered in `localStorage`.
 - Rooms and photos live in memory on the server and expire after 3 hours of
   inactivity. Restarting the server clears everything.
 - Images are stored in memory and served from `/api/image/<room>/<photo>`; only

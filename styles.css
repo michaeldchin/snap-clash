@@ -1738,7 +1738,10 @@ a {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 1620px;
+  width: 100%;
+  max-width: none;
+  padding-left: clamp(10px, 1.2vw, 22px);
+  padding-right: clamp(10px, 1.2vw, 22px);
   padding-bottom: 18px;
   min-height: calc(100dvh - var(--header-h));
 }
@@ -1811,12 +1814,13 @@ a {
 .arena {
   position: relative;
   flex: 1 1 auto;
+  width: 100%;
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
-  gap: clamp(14px, 2.4vw, 36px);
-  padding: 0 clamp(2px, 1vw, 14px);
+  gap: clamp(16px, 2.8vw, 58px);
+  padding: 0;
 }
 
 .contender {
