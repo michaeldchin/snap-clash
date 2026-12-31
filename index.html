@@ -3,259 +3,280 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="Snap Clash — a head-to-head photo bracket party game.">
-  <title>Snap Clash</title>
+  <meta name="theme-color" content="#2537F5">
+  <meta name="description" content="Snap Clash — a Jackbox-style photo bracket party game. Players join from their phones, upload photos, and vote through a randomized bracket.">
+  <title>Snap Clash — Host Screen</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-screen="setup">
+<body class="host-body">
 
-  <!-- SVG sprite -->
   <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
-    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 7.5h2.7l1.5-2.6h6.6l1.5 2.6h2.7A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h2.8c4.9 0 5.5 10 10.4 10H21m0 0-3-3m3 3-3 3M3 17h2.8c1.6 0 2.7-.9 3.6-2M14.5 7.8c.9-.5 1.7-.8 2.9-.8H21m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7m-8.5 0 .8 12.1a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7M10 11v5.5m4-5.5v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4l4.1 3.3V6.2L7.4 9.5H4Z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4l4.1 3.3V6.2L7.4 9.5H4Z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M8.5 20H4v-4.5M15.5 20H20v-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m9.2-3.2A8 8 0 0 0 5.6 6.6L4 9m.2 6.2A8 8 0 0 0 18.4 17.4L20 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6H5v1.5A2.5 2.5 0 0 0 7.5 10H8m8-4h3v1.5A2.5 2.5 0 0 1 16.5 10H16m-4 2v4m-3 4h6m-5 0 .5-4h3l.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.4 2 4.6 13.2h5.9L9.2 22l9.2-12.2h-6L13.4 2Z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m0 0-5.6-5.6M19 12l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V6.4A2.4 2.4 0 0 0 13.6 4H6.4A2.4 2.4 0 0 0 4 6.4v7.2A2.4 2.4 0 0 0 6.4 16H8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 19.5c.4-3.3 2.5-5.2 6-5.2s5.6 1.9 6 5.2M16.2 5.4a3 3 0 0 1 0 5.6m1 2.5c2.2.6 3.5 2.5 3.8 5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.4 7.5h2.8l1.5-2.6h6.6l1.5 2.6h2.8A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.4-1.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.5" fill="none" stroke="currentColor" stroke-width="2.1"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3.2A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 6H5v1.6A2.6 2.6 0 0 0 7.6 10H8m8-4h3v1.6A2.6 2.6 0 0 1 16.4 10H16m-4 2v4m-3.2 4h6.4M9.2 20l.6-4h4.4l.6 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 7 4.6 4L12 4l4.4 7L21 7l-2 11H5L3 7Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4l4.1 3.3V6.2L7.4 9.5H4Z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4l4.1 3.3V6.2L7.4 9.5H4Z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M8.5 20H4v-4.5M15.5 20H20v-4.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7m-8.5 0 .8 12.1a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7M10 11v5.5m4-5.5v5.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7Zm7 11.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z" fill="currentColor"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h2.8c4.9 0 5.5 10 10.4 10H21m0 0-3-3m3 3-3 3M3 17h2.8c1.6 0 2.7-.9 3.6-2M14.5 7.8c.9-.5 1.7-.8 2.9-.8H21m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 18.5h3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m9.2-3.2A8 8 0 0 0 5.6 6.6L4 9m.2 6.2A8 8 0 0 0 18.4 17.4L20 15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.4 4.4 0 0 0 6.2 0l2.4-2.4a4.4 4.4 0 0 0-6.2-6.2L11 6.8M14 10a4.4 4.4 0 0 0-6.2 0l-2.4 2.4a4.4 4.4 0 0 0 6.2 6.2l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 2.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.4 5.8 12 5.8 21.2 12 21.2 12 17.6 18.2 12 18.2 2.8 12 2.8 12Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.1"/></symbol>
   </svg>
 
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-
-  <header class="app-header" id="app-header">
-    <button class="brand" id="brand-btn" type="button" aria-label="Snap Clash — back to setup">
+  <header class="host-header">
+    <div class="brand" aria-label="Snap Clash">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" fill="#10150f"/><path d="M27 9 14 26h8.4l-2.7 13L33 20.4h-8L27 9Z" fill="#f7f8f4"/></svg>
+        <svg viewBox="0 0 48 48"><rect x="3" y="5" width="42" height="38" rx="10" fill="#FFF6E6" stroke="#14112B" stroke-width="4"/><rect x="9" y="11" width="30" height="20" rx="5" fill="#FF5B4D" stroke="#14112B" stroke-width="3"/><circle cx="18" cy="19" r="4" fill="#FFD23F" stroke="#14112B" stroke-width="2.4"/><path d="m25 28 5-7 4 5 3-3 4 5H25Z" fill="#3DDC97" stroke="#14112B" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 2 24 17h6l-2 10 11-14h-6l2-11Z" fill="#FFD23F" stroke="#14112B" stroke-width="3" stroke-linejoin="round"/></svg>
       </span>
-      <span class="brand-word">Snap Clash</span>
-    </button>
-
-    <div class="header-actions">
-      <span class="mode-tag" id="header-mode-tag" hidden>CAPTION LOCK</span>
-      <button class="btn btn-ghost btn-small how-btn" id="how-btn" type="button">How to play</button>
-      <button class="icon-btn" id="sound-btn" type="button" aria-pressed="true" aria-label="Mute sound" title="Toggle sound">
-        <svg class="icon" id="sound-icon" aria-hidden="true"><use href="#i-volume"></use></svg>
+      <span class="brand-word">SNAP<span>CLASH</span></span>
+    </div>
+    <div class="host-header-right">
+      <span class="conn-pill" id="conn-pill" hidden><span class="conn-dot"></span> LIVE</span>
+      <div class="room-chip" id="room-chip" hidden><span>ROOM</span><strong id="room-chip-code">ABCD</strong></div>
+      <button class="icon-btn" id="sound-btn" type="button" aria-pressed="true" aria-label="Mute sound" title="Mute sound">
+        <svg class="icon" id="sound-icon" aria-hidden="true"><use href="#i-sound"></use></svg>
       </button>
-      <button class="btn btn-ghost btn-small fullscreen-btn" id="fullscreen-btn" type="button" hidden>
+      <button class="icon-btn" id="fullscreen-btn" type="button" aria-label="Enter fullscreen" title="Fullscreen">
         <svg class="icon" aria-hidden="true"><use href="#i-fullscreen"></use></svg>
-        <span>Fullscreen</span>
       </button>
     </div>
   </header>
 
-  <main id="app">
+  <main id="host-main">
 
-    <!-- ================= SETUP ================= -->
-    <section id="screen-setup" class="screen setup-screen" aria-label="Game setup">
-
-      <div class="setup-layout">
-
-        <div class="setup-main">
-
-          <section class="hero">
-            <h1>Photo bracket</h1>
-          </section>
-
-          <section class="mode-section">
-            <div class="section-head">
-              <span class="step-num">1</span>
-              <h2>Mode</h2>
-            </div>
-            <div class="select-wrap">
-              <select class="mode-select" id="mode-select" aria-label="Mode">
-                <option value="classic">Caption Lock</option>
-                <option value="remix">Caption Remix</option>
-                <option value="none">No captions</option>
-              </select>
-              <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
-            </div>
-          </section>
-
-          <section class="lineup-section">
-            <div class="section-head section-head-lineup">
-              <span class="step-num">2</span>
-              <h2>Photos</h2>
-              <span class="count-pill" id="lineup-count">0 / 16</span>
-            </div>
-            <div class="photo-list" id="lineup-grid" aria-live="polite"></div>
-            <div class="lineup-tools">
-              <button class="btn btn-ghost btn-small" type="button" data-action="clear-lineup" id="clear-lineup-btn">
-                <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
-                <span>Clear</span>
-              </button>
-            </div>
-          </section>
-
+    <!-- ============ LANDING ============ -->
+    <section id="screen-landing" class="host-screen landing-screen" aria-label="Host a game">
+      <div class="landing-copy">
+        <span class="kicker"><span class="kicker-dot"></span> A PHOTO BRACKET PARTY GAME</span>
+        <h1>Everyone brings a pic.<br><span class="hl">Only one survives.</span></h1>
+        <p class="landing-lede">Put this screen on the TV. Players join from their phones, everyone uploads a photo, and a randomized bracket settles who has the best shot.</p>
+        <div class="landing-cta">
+          <button class="btn btn-mega btn-yellow" id="host-btn" type="button">
+            <span>Host a game</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+          <span class="landing-note">2–8 players · phones as controllers</span>
         </div>
+        <div class="landing-steps">
+          <div class="landing-step">
+            <span class="step-badge step-badge-yellow">1</span>
+            <div><strong>Players join</strong><span>Scan the room code on their phones.</span></div>
+          </div>
+          <div class="landing-step">
+            <span class="step-badge step-badge-coral">2</span>
+            <div><strong>Everyone uploads</strong><span>One to three photos each, captions required.</span></div>
+          </div>
+          <div class="landing-step">
+            <span class="step-badge step-badge-mint">3</span>
+            <div><strong>Vote it out</strong><span>Phones vote head-to-head until one pic wins.</span></div>
+          </div>
+        </div>
+      </div>
 
-        <aside class="setup-side" aria-label="Add a photo and start">
-
-          <section class="add-card" id="add-card">
-            <div class="add-card-head">
-              <span class="step-num">3</span>
-              <h2>Add a photo</h2>
-            </div>
-
-            <form id="entry-form" novalidate>
-              <div class="field">
-                <span class="field-label">Photo <span class="req">*</span></span>
-                <div class="dropzone" id="dropzone">
-                  <input type="file" id="file-input" accept="image/*" hidden>
-                  <div class="dz-empty" id="dz-empty">
-                    <span class="dz-icon" aria-hidden="true"><svg class="icon"><use href="#i-upload"></use></svg></span>
-                    <p class="dz-title">Drop a photo</p>
-                    <button type="button" class="btn btn-small btn-primary" id="browse-btn">Choose photo</button>
-                  </div>
-                  <div class="dz-preview" id="dz-preview" hidden>
-                    <img id="preview-img" alt="Selected photo preview">
-                    <div class="dz-preview-actions">
-                      <button type="button" class="btn btn-tiny" id="change-image-btn">Change</button>
-                      <button type="button" class="btn btn-tiny btn-danger" id="clear-image-btn">Remove</button>
-                    </div>
-                  </div>
-                  <div class="dz-loading" id="dz-loading" hidden>
-                    <span class="spinner" aria-hidden="true"></span>
-                    <span>Optimizing photo…</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="caption-input">Caption <span class="req">*</span></label>
-                <div class="caption-box">
-                  <textarea id="caption-input" rows="2" maxlength="90" autocomplete="off"></textarea>
-                  <div class="caption-tools">
-                    <button type="button" class="prompt-btn" id="prompt-btn"><svg class="icon" aria-hidden="true"><use href="#i-dice"></use></svg> Suggest</button>
-                    <span class="char-count" id="caption-count">0 / 90</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="author-input">Photo by <span class="opt">optional</span></label>
-                <input id="author-input" class="text-input" type="text" maxlength="24" autocomplete="off">
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-add" id="add-entry-btn">
-                <span>Add photo</span>
-                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
-              </button>
-            </form>
-          </section>
-
-          <section class="start-panel">
-            <div class="start-panel-top">
-              <span class="start-panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-trophy"></use></svg></span>
-              <h3 id="start-title">Ready</h3>
-            </div>
-            <button type="button" class="btn btn-mega start-btn" id="start-btn">
-              <span>Start bracket</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-          </section>
-
-        </aside>
+      <div class="landing-art" aria-hidden="true">
+        <div class="art-burst"></div>
+        <div class="art-card art-card-1">
+          <div class="art-photo art-photo-sun">
+            <svg viewBox="0 0 200 140"><rect width="200" height="140" fill="#FFD23F"/><circle cx="145" cy="38" r="22" fill="#FFF6E6" stroke="#14112B" stroke-width="5"/><path d="M-10 120 Q40 60 90 112 Q145 70 210 128 V150 H-10Z" fill="#FF5B4D" stroke="#14112B" stroke-width="5"/><path d="M10 30 l10 22 22 10 -22 10 -10 22 -10 -22 -22 -10 22 -10Z" fill="#FFF6E6" stroke="#14112B" stroke-width="4"/></svg>
+          </div>
+          <span class="art-caption">golden hour</span>
+        </div>
+        <div class="art-card art-card-2">
+          <div class="art-photo art-photo-cat">
+            <svg viewBox="0 0 200 140"><rect width="200" height="140" fill="#3DDC97"/><path d="M72 58 64 24l28 18q8-4 16-4t16 4l28-18-8 34q14 20 10 42-6 30-46 30T62 100q-4-22 10-42Z" fill="#FFF6E6" stroke="#14112B" stroke-width="5" stroke-linejoin="round"/><circle cx="86" cy="84" r="7" fill="#14112B"/><circle cx="114" cy="84" r="7" fill="#14112B"/><path d="M94 98h12l-6 6-6-6Z" fill="#FF5B4D" stroke="#14112B" stroke-width="3" stroke-linejoin="round"/><path d="M78 106q10 8 22 0 12 8 22 0" fill="none" stroke="#14112B" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <span class="art-caption">judging you</span>
+        </div>
+        <div class="art-card art-card-3">
+          <div class="art-photo art-photo-crown">
+            <svg viewBox="0 0 200 140"><rect width="200" height="140" fill="#9D8CFF"/><circle cx="100" cy="70" r="46" fill="#14112B"/><path d="M64 60 78 84l22-34 22 34 14-24-7 42H71l-7-42Z" fill="#FFD23F" stroke="#14112B" stroke-width="4" stroke-linejoin="round"/><circle cx="64" cy="58" r="6" fill="#FF5B4D"/><circle cx="100" cy="46" r="6" fill="#3DDC97"/><circle cx="136" cy="58" r="6" fill="#FF5B4D"/></svg>
+          </div>
+          <span class="art-caption">main character</span>
+        </div>
+        <div class="art-sticker art-sticker-vs">VS</div>
+        <div class="art-sticker art-sticker-vote">VOTE!</div>
+        <div class="art-sticker art-sticker-wow">WOW</div>
+        <span class="art-doodle art-doodle-1">✦</span>
+        <span class="art-doodle art-doodle-2">✧</span>
+        <span class="art-doodle art-doodle-3">✦</span>
       </div>
     </section>
 
-    <!-- ================= BRACKET ================= -->
-    <section id="screen-bracket" class="screen bracket-screen" aria-label="Tournament bracket" hidden>
-      <div class="show-bar">
-        <button class="btn btn-ghost btn-small" id="bracket-edit-btn" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
-          <span>Edit photos</span>
-        </button>
+    <!-- ============ LOBBY ============ -->
+    <section id="screen-lobby" class="host-screen lobby-screen" aria-label="Lobby" hidden>
+      <div class="screen-topline">
+        <span class="pill-tag">LOBBY</span>
+        <span class="topline-meta" id="lobby-topmeta">Waiting for the crew</span>
       </div>
 
-      <div class="bracket-hero">
-        <h2 id="bracket-heading">Bracket</h2>
-        <p id="bracket-sub" class="bracket-sub"></p>
-        <p id="bracket-mode-note" class="mode-note" hidden></p>
+      <div class="lobby-grid">
+        <section class="code-panel">
+          <span class="pill-tag pill-tag-dark">JOIN WITH CODE</span>
+          <div class="code-tiles" id="lobby-code" aria-label="Room code"></div>
+          <div class="join-url-row">
+            <span class="join-url-icon" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
+            <code id="join-url">—</code>
+            <button class="btn btn-small btn-cream" id="copy-link-btn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <p class="join-note">Open the link on your phone, or go to <strong id="join-base">/play</strong> and type the code.</p>
+          <div class="code-arrow" aria-hidden="true">
+            <svg viewBox="0 0 260 80"><path d="M8 58 Q70 8 132 44 T248 34" fill="none" stroke="#FFD23F" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/><path d="m232 18 22 15-24 9" fill="none" stroke="#FFD23F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </section>
+
+        <section class="panel lobby-players-panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="lobby-title">Waiting for players…</h2>
+              <p class="panel-sub" id="lobby-sub">Share the code. Players appear here as they join.</p>
+            </div>
+            <span class="pill-count" id="ready-count">0 / 0 ready</span>
+          </div>
+          <div class="lobby-players" id="lobby-players"></div>
+          <div class="lobby-actions">
+            <p id="lobby-hint">At least 2 players needed.</p>
+            <button class="btn btn-mega btn-yellow" id="start-uploads-btn" type="button" disabled>
+              <span>Start uploads</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ UPLOAD ============ -->
+    <section id="screen-upload" class="host-screen upload-screen" aria-label="Photo upload phase" hidden>
+      <div class="screen-topline">
+        <span class="pill-tag">UPLOAD PARTY</span>
+        <span class="topline-meta" id="upload-topmeta">0 photos · 0 / 0 players locked in</span>
       </div>
 
-      <div class="bracket-wrap" id="bracket-wrap" tabindex="0" aria-label="Tournament bracket">
-        <div class="bracket-inner" id="bracket-inner"></div>
+      <div class="upload-head">
+        <h2>Everyone’s <span class="hl">finest work.</span></h2>
+        <p>Players add up to 3 photos on their phones — captions required. Lock in when done. The bracket builds automatically once everyone’s locked.</p>
       </div>
 
-      <div class="bracket-cta">
-        <div class="bracket-cta-inner">
-          <span class="bracket-progress-label" id="bracket-progress-label">0 of 7 matches decided</span>
-          <button class="btn btn-mega bracket-start-btn" id="next-match-btn" type="button">
-            <span>Start Quarterfinals</span>
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      <div class="upload-layout">
+        <section class="panel upload-status-panel">
+          <div class="panel-head">
+            <h3>Players</h3>
+            <span class="pill-count" id="upload-lock-count">0 / 0 locked</span>
+          </div>
+          <div class="upload-player-list" id="upload-players"></div>
+        </section>
+        <section class="panel upload-gallery-panel">
+          <div class="panel-head">
+            <h3>Live photo wall</h3>
+            <span class="pill-count" id="upload-photo-count">0 photos</span>
+          </div>
+          <div class="upload-gallery" id="upload-gallery"></div>
+        </section>
+      </div>
+
+      <div class="host-cta">
+        <div class="host-cta-inner">
+          <div class="host-cta-meta">
+            <strong id="upload-hint-title">Waiting for photos…</strong>
+            <span id="upload-hint-sub">The bracket auto-builds when everyone locks in.</span>
+          </div>
+          <button class="btn btn-mega btn-yellow" id="build-bracket-btn" type="button" disabled>
+            <span>Build the bracket</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ================= MATCH ================= -->
-    <section id="screen-match" class="screen match-screen" aria-label="Head to head match" hidden>
+    <!-- ============ BRACKET ============ -->
+    <section id="screen-bracket" class="host-screen bracket-screen" aria-label="Tournament bracket" hidden>
+      <div class="screen-topline">
+        <span class="pill-tag">THE BRACKET</span>
+        <span class="topline-meta" id="bracket-meta"></span>
+      </div>
+
+      <div class="bracket-hero">
+        <h2 id="bracket-heading">The bracket is set!</h2>
+        <p id="bracket-sub" class="bracket-sub"></p>
+        <div class="bracket-roster" id="bracket-roster"></div>
+      </div>
+
+      <div class="bracket-wrap" id="bracket-wrap" tabindex="0" aria-label="Tournament bracket">
+        <div class="bracket-inner" id="bracket-inner"></div>
+      </div>
+      <p class="swipe-hint">Swipe sideways to see the whole bracket →</p>
+
+      <div class="host-cta">
+        <div class="host-cta-inner">
+          <div class="host-cta-meta">
+            <strong id="bracket-progress">0 of 0 matches decided</strong>
+            <span id="bracket-upnext">Up next</span>
+          </div>
+          <button class="btn btn-mega btn-yellow" id="next-match-btn" type="button">
+            <span>Start</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MATCH ============ -->
+    <section id="screen-match" class="host-screen match-screen" aria-label="Head-to-head match" hidden>
       <div class="match-topbar">
-        <button class="btn btn-ghost btn-small" id="exit-match-btn" type="button">
+        <button class="btn btn-small btn-cream" id="exit-match-btn" type="button">
           <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
-          <span>Bracket</span>
+          <span>Back to bracket</span>
         </button>
         <div class="match-progress">
           <span class="round-pill" id="round-pill">Quarterfinals</span>
-          <span class="match-count" id="match-progress">Match 1 of 7</span>
+          <span class="match-count" id="match-progress-label">Match 1 of 7</span>
         </div>
-        <span class="match-topbar-spacer" aria-hidden="true"></span>
+        <span class="live-chip"><span class="conn-dot"></span> LIVE VOTE</span>
       </div>
 
       <div class="arena" id="arena">
-        <button class="contender contender-left" id="contender-left" type="button" aria-label="Vote for left contender">
-          <span class="contender-card">
-            <span class="contender-img">
-              <span class="contender-blur" id="left-blur" aria-hidden="true"></span>
-              <img id="left-img" alt="">
-            </span>
-            <span class="contender-info">
-              <span class="contender-caption" id="left-caption"></span>
-              <span class="contender-credit">
-                <span class="avatar" id="left-avatar" aria-hidden="true"></span>
-                <span id="left-credit"></span>
-              </span>
-            </span>
-            <span class="vote-pill vote-pill-left"><span class="vote-pill-text">Vote</span><kbd>A</kbd></span>
-            <span class="vote-float-layer" id="left-float" aria-hidden="true"></span>
-          </span>
-        </button>
+        <article class="contender contender-left" id="contender-left">
+          <div class="contender-photo"><img id="left-img" alt=""></div>
+          <div class="contender-info">
+            <span class="owner-badge"><span class="avatar" id="left-avatar" aria-hidden="true"></span><span id="left-owner-name"></span></span>
+            <p class="contender-caption" id="left-caption"></p>
+          </div>
+        </article>
 
         <div class="vs-burst" aria-hidden="true">
+          <span class="vs-ring vs-ring-1"></span>
+          <span class="vs-ring vs-ring-2"></span>
           <span class="vs-text">VS</span>
+          <svg class="vs-bolt vs-bolt-1" viewBox="0 0 24 24"><use href="#i-bolt"></use></svg>
+          <svg class="vs-bolt vs-bolt-2" viewBox="0 0 24 24"><use href="#i-bolt"></use></svg>
         </div>
 
-        <button class="contender contender-right" id="contender-right" type="button" aria-label="Vote for right contender">
-          <span class="contender-card">
-            <span class="contender-img">
-              <span class="contender-blur" id="right-blur" aria-hidden="true"></span>
-              <img id="right-img" alt="">
-            </span>
-            <span class="contender-info">
-              <span class="contender-caption" id="right-caption"></span>
-              <span class="contender-credit">
-                <span class="avatar" id="right-avatar" aria-hidden="true"></span>
-                <span id="right-credit"></span>
-              </span>
-            </span>
-            <span class="vote-pill vote-pill-right"><span class="vote-pill-text">Vote</span><kbd>D</kbd></span>
-            <span class="vote-float-layer" id="right-float" aria-hidden="true"></span>
-          </span>
-        </button>
+        <article class="contender contender-right" id="contender-right">
+          <div class="contender-photo"><img id="right-img" alt=""></div>
+          <div class="contender-info">
+            <span class="owner-badge"><span class="avatar" id="right-avatar" aria-hidden="true"></span><span id="right-owner-name"></span></span>
+            <p class="contender-caption" id="right-caption"></p>
+          </div>
+        </article>
       </div>
 
       <div class="vote-dock">
@@ -268,79 +289,60 @@
           </div>
           <span class="vote-count vote-count-right" id="votes-right">0</span>
         </div>
-        <div class="vote-controls">
-          <button class="btn btn-mega lock-btn" id="lock-btn" type="button">
-            <span>Lock in winner</span>
-            <span class="key-enter" aria-hidden="true">↵</span>
-          </button>
+        <div class="vote-dock-bottom">
+          <div class="vote-status-wrap">
+            <strong id="vote-status">Waiting for votes…</strong>
+            <div class="voter-dots" id="voter-dots" aria-hidden="true"></div>
+          </div>
+          <div class="vote-buttons">
+            <button class="btn btn-small btn-cream" id="force-reveal-btn" type="button" hidden>Reveal anyway</button>
+            <button class="btn btn-mega btn-yellow" id="reveal-btn" type="button" disabled>
+              <span>Reveal winner</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+            </button>
+          </div>
         </div>
       </div>
 
       <p class="sr-only" id="match-announcer" aria-live="polite"></p>
 
-      <!-- Winner reveal -->
-      <div class="result-overlay" id="result-overlay" hidden>
-        <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-kicker">
-          <div class="result-photo" id="result-photo">
-            <div class="result-photo-blur" id="result-blur" aria-hidden="true"></div>
-            <img id="result-img" alt="">
-            <span class="result-crown" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-crown"></use></svg></span>
-          </div>
-          <div class="result-copy">
-            <span class="result-kicker" id="result-kicker">Winner</span>
-            <p class="result-caption" id="result-caption"></p>
-            <p class="result-credit" id="result-credit"></p>
-            <div class="result-stats">
-              <span class="result-votes" id="result-votes">0 of 0 votes</span>
-              <span class="result-tie" id="result-tie" hidden>Coin flip tiebreak</span>
-            </div>
-            <button class="btn btn-mega result-next-btn" id="result-next-btn" type="button">
-              <span>Next match</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- ================= CHAMPION ================= -->
-    <section id="screen-champion" class="screen champion-screen" aria-label="Tournament champion" hidden>
+    <!-- ============ CHAMPION ============ -->
+    <section id="screen-champion" class="host-screen champion-screen" aria-label="Champion" hidden>
+      <div class="champ-rays" aria-hidden="true"></div>
+      <div class="champ-sparkles" aria-hidden="true">
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+      </div>
       <div class="champ-content">
-        <h2 class="champ-title">Champion</h2>
+        <span class="pill-tag champ-tag"><svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg> TOURNAMENT CHAMPION</span>
+        <h2 class="champ-title">HALL OF <span>FAME</span></h2>
 
         <div class="champ-card" id="champ-card">
           <div class="champ-crown" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><use href="#i-crown"></use></svg>
+            <svg viewBox="0 0 120 70"><path d="M8 22 34 42 60 8l26 34 26-20-10 40H18L8 22Z" fill="#FFD23F" stroke="#14112B" stroke-width="6" stroke-linejoin="round"/><circle cx="8" cy="22" r="7" fill="#FF5B4D" stroke="#14112B" stroke-width="4"/><circle cx="60" cy="8" r="7" fill="#3DDC97" stroke="#14112B" stroke-width="4"/><circle cx="112" cy="22" r="7" fill="#FF5B4D" stroke="#14112B" stroke-width="4"/><rect x="18" y="58" width="84" height="8" rx="4" fill="#FF9F1C" stroke="#14112B" stroke-width="4"/></svg>
           </div>
-          <div class="champ-photo">
-            <div class="champ-photo-blur" id="champ-blur" aria-hidden="true"></div>
-            <img id="champ-img" alt="">
-          </div>
-          <div class="champ-info">
-            <p class="champ-caption" id="champ-caption"></p>
-            <p class="champ-credit" id="champ-credit"></p>
-          </div>
+          <div class="champ-photo"><img id="champ-img" alt=""></div>
+          <p class="champ-caption" id="champ-caption"></p>
+          <p class="champ-owner" id="champ-owner"></p>
           <span class="champ-ribbon">#1</span>
         </div>
 
-        <div class="champ-stats" aria-label="Champion stats">
+        <div class="champ-stats">
           <div class="champ-stat"><span class="champ-stat-value" id="champ-wins">0</span><span class="champ-stat-label">Matches won</span></div>
-          <div class="champ-stat"><span class="champ-stat-value" id="champ-votes-received">0</span><span class="champ-stat-label">Votes received</span></div>
+          <div class="champ-stat"><span class="champ-stat-value" id="champ-votes">0</span><span class="champ-stat-label">Votes received</span></div>
           <div class="champ-stat"><span class="champ-stat-value" id="champ-total-votes">0</span><span class="champ-stat-label">Total votes cast</span></div>
+          <div class="champ-stat"><span class="champ-stat-value" id="champ-photos">0</span><span class="champ-stat-label">Photos entered</span></div>
         </div>
 
         <div class="champ-actions">
-          <button class="btn btn-mega" id="rematch-btn" type="button">
+          <button class="btn btn-mega btn-yellow" id="back-lobby-btn" type="button">
             <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
-            <span>Rematch</span>
+            <span>Back to lobby</span>
           </button>
-          <button class="btn btn-ghost" id="save-card-btn" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
-            <span>Download card</span>
-          </button>
-          <button class="btn btn-ghost" id="champ-edit-btn" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
-            <span>Edit photos</span>
+          <button class="btn btn-cream" id="end-room-btn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            <span>End room</span>
           </button>
         </div>
       </div>
@@ -348,55 +350,31 @@
 
   </main>
 
-  <!-- How to play dialog -->
-  <dialog class="modal-dialog" id="how-dialog" aria-labelledby="how-title">
-    <div class="dialog-card how-card">
-      <button class="dialog-x" type="button" data-close-dialog aria-label="Close how to play">
-        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-      </button>
-      <h2 id="how-title">How to play</h2>
-      <div class="how-grid">
-        <div class="how-step">
-          <span class="how-num">1</span>
-          <div><h3>Add photos</h3><p>2–16 photos. Each needs a caption.</p></div>
-        </div>
-        <div class="how-step">
-          <span class="how-num">2</span>
-          <div><h3>Choose a mode</h3><p>Caption Lock keeps captions. Caption Remix shuffles them. No captions hides them.</p></div>
-        </div>
-        <div class="how-step">
-          <span class="how-num">3</span>
-          <div><h3>Vote</h3><p>Tap a photo or use A / D. Lock in the winner.</p></div>
-        </div>
-        <div class="how-step">
-          <span class="how-num">4</span>
-          <div><h3>Champion</h3><p>The final winner takes the champion screen.</p></div>
+      <div class="result-overlay" id="result-overlay" hidden>
+        <div class="result-rays" aria-hidden="true"></div>
+        <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-kicker">
+          <div class="result-photo">
+            <img id="result-img" alt="">
+            <span class="result-crown" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-crown"></use></svg></span>
+          </div>
+          <div class="result-copy">
+            <span class="result-kicker" id="result-kicker">WINNER!</span>
+            <p class="result-caption" id="result-caption"></p>
+            <p class="result-owner" id="result-owner"></p>
+            <div class="result-stats">
+              <span class="result-votes" id="result-votes"></span>
+              <span class="result-tie" id="result-tie" hidden>Dead heat — coin flip decided it!</span>
+            </div>
+            <button class="btn btn-mega btn-yellow result-next-btn" id="result-next-btn" type="button">
+              <span>Next match</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
         </div>
       </div>
-      <div class="shortcut-strip">
-        <span><kbd>A</kbd> / <kbd>←</kbd> vote left</span>
-        <span><kbd>D</kbd> / <kbd>→</kbd> vote right</span>
-        <span><kbd>Enter</kbd> lock in / next</span>
-      </div>
-      <button class="btn btn-primary how-close-btn" type="button" data-close-dialog>Close</button>
-    </div>
-  </dialog>
 
-  <!-- Confirm dialog -->
-  <dialog class="modal-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
-    <div class="dialog-card confirm-card">
-      <span class="confirm-icon" aria-hidden="true">!</span>
-      <h3 id="confirm-title">Are you sure?</h3>
-      <p id="confirm-text"></p>
-      <div class="confirm-actions">
-        <button class="btn btn-ghost" id="confirm-cancel" type="button">Cancel</button>
-        <button class="btn btn-primary" id="confirm-ok" type="button">Confirm</button>
-      </div>
-    </div>
-  </dialog>
 
-  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
-
-  <script src="app.js" defer></script>
+  <script src="shared.js"></script>
+  <script src="host.js"></script>
 </body>
 </html>
