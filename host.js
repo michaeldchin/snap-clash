@@ -756,6 +756,11 @@
     const eligible = Snap.matchEligiblePlayers(next, m);
     const eligibleConnected = eligible.filter((p) => p.connected);
     const waiting = eligibleConnected.filter((p) => !m.votes[p.id]);
+    const ownersRevealed = m.status === "done";
+    for (const avatar of [els.leftAvatar, els.rightAvatar]) {
+      const badge = avatar && avatar.closest(".owner-badge");
+      if (badge) badge.hidden = !ownersRevealed;
+    }
 
     els.votesLeft.textContent = String(counts.a);
     els.votesRight.textContent = String(counts.b);

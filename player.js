@@ -530,7 +530,7 @@
         </span>
         <span class="p-vote-info">
           <span class="p-vote-caption">${Snap.esc(photo.caption)}</span>
-          <span class="p-vote-owner">
+          <span class="p-vote-owner" hidden>
             <span class="avatar avatar-xs" style="background:${Snap.esc(color)}" aria-hidden="true">${Snap.esc(Snap.initial(photo.ownerName))}</span>
             ${Snap.esc(photo.ownerName)}
           </span>
@@ -594,7 +594,9 @@
       const ownBadge = el.querySelector(".badge-own");
       const voteBadge = el.querySelector(".badge-vote");
       const winBadge = el.querySelector(".badge-winner");
-      if (ownBadge) ownBadge.hidden = !own;
+      const ownerRow = el.querySelector(".p-vote-owner");
+      if (ownerRow) ownerRow.hidden = !done;
+      if (ownBadge) ownBadge.hidden = !(own && done);
       if (voteBadge) voteBadge.hidden = !(!done && myVote === side);
       if (winBadge) winBadge.hidden = !(done && match.winnerSide === side);
 

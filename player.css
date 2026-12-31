@@ -883,15 +883,17 @@ body.player-body::before {
 .p-vote-info {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 7px;
-  padding: 10px 12px 12px;
+  min-height: 72px;
+  padding: 12px 14px 14px;
 }
 
 .p-vote-caption {
   display: block;
-  font-size: 1.02rem;
+  font-size: clamp(1.08rem, 4.4vw, 1.32rem);
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.15;
   text-wrap: balance;
 }
 

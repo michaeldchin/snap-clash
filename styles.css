@@ -1871,15 +1871,20 @@ a {
 .contender-info {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: clamp(12px, 1.6vw, 20px) clamp(14px, 1.8vw, 24px) clamp(14px, 1.6vw, 20px);
+  justify-content: center;
+  gap: 0;
+  min-height: clamp(110px, 15vh, 190px);
+  padding: clamp(12px, 1.4vw, 20px) clamp(16px, 2vw, 30px);
   background: var(--paper);
 }
 
 .owner-badge {
+  position: absolute;
+  z-index: 4;
+  left: clamp(10px, 1.2vw, 18px);
+  top: clamp(10px, 1.2vw, 18px);
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
   gap: 7px;
   padding: 4px 10px 4px 4px;
   border-radius: 999px;
@@ -1892,13 +1897,14 @@ a {
 
 .contender-caption {
   margin: 0;
+  width: 100%;
   color: var(--ink);
-  font-size: clamp(1.05rem, 2vw, 1.75rem);
+  font-size: clamp(1.35rem, 2.8vw, 3rem);
   font-weight: 900;
-  line-height: 1.16;
+  line-height: 1.1;
   text-wrap: balance;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -2481,7 +2487,7 @@ a {
   .contender { border-width: 3px; border-radius: 20px; rotate: 0deg; }
   .contender-left, .contender-right { rotate: 0deg; }
   .contender-photo { min-height: 96px; border-bottom-width: 3px; }
-  .contender-info { padding: 9px 12px 10px; gap: 5px; }
+  .contender-info { min-height: 0; justify-content: flex-start; padding: 9px 12px 10px; gap: 5px; }
   .contender-caption { font-size: clamp(0.95rem, 3.2vw, 1.2rem); -webkit-line-clamp: 2; }
   .vs-burst {
     position: relative;
