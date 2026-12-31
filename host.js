@@ -49,7 +49,7 @@
     bracketUpnext: $("#bracket-upnext"),
     nextMatchBtn: $("#next-match-btn"),
 
-    exitMatchBtn: $("#exit-match-btn"),
+    arena: $("#arena"),
     roundPill: $("#round-pill"),
     matchProgressLabel: $("#match-progress-label"),
     leftImg: $("#left-img"),
@@ -335,9 +335,13 @@
       return;
     }
     if (phase === "bracket") {
-      showScreen("bracket");
-      lastMatchKey = null;
-      renderBracket(next);
+      // The bracket overview stays hidden: jump straight into the next 1v1.
+      if (!actionBusy) {
+        actionBusy = true;
+        post("host/start-match", {})
+          .catch(() => {})
+          .finally(() => { actionBusy = false; });
+      }
       return;
     }
     if (phase === "match") {
@@ -462,13 +466,16 @@
       els.uploadGallery.innerHTML = `
         <div class="upload-empty">
           <div class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-camera"></use></svg></div>
-          <strong>Photos will pop in here</strong>
-          <span>As players upload, their pics and captions show up on the wall.</span>
+          <strong>Uploads land here</strong>
+          <span>Photos stay hidden until their 1v1 matchup presents them.</span>
         </div>`;
     } else {
       els.uploadGallery.innerHTML = photos.map((photo) => `
         <figure class="ug-card">
-          <div class="ug-photo"><img src="${Snap.esc(photo.url)}" alt="${Snap.esc(photo.caption)}" loading="lazy"></div>
+          <div class="ug-photo ug-photo-hidden" aria-label="Photo hidden until its 1v1 matchup">
+            <span class="ug-hidden-q" aria-hidden="true">?</span>
+            <span class="ug-hidden-label" aria-hidden="true">Hidden until 1v1</span>
+          </div>
           <figcaption>
             <p>${Snap.esc(photo.caption)}</p>
             <span class="ug-owner">
@@ -482,14 +489,14 @@
     els.buildBracketBtn.disabled = !allHavePhoto;
     if (allHavePhoto) {
       els.uploadHintTitle.textContent = "All photos are in!";
-      els.uploadHintSub.textContent = "Build the bracket now, or wait — it auto-builds the second everyone locks in.";
+      els.uploadHintSub.textContent = "Start the show now, or wait — it starts automatically once everyone locks in.";
     } else if (lockedCount === players.length && players.length >= 2) {
       els.uploadHintTitle.textContent = "Locked and loaded!";
-      els.uploadHintSub.textContent = "Building the randomized bracket…";
+      els.uploadHintSub.textContent = "Starting the first 1v1…";
     } else {
       const waitCount = missing.length;
       els.uploadHintTitle.textContent = waitCount === 1 ? "Waiting on 1 player to upload…" : `Waiting on ${waitCount} players to upload…`;
-      els.uploadHintSub.textContent = "The bracket auto-builds when everyone locks in.";
+      els.uploadHintSub.textContent = "The first 1v1 starts when everyone locks in.";
     }
   }
 
@@ -730,6 +737,12 @@
     fillContender("a", photoA, next);
     fillContender("b", photoB, next);
 
+    if (els.arena) {
+      els.arena.classList.remove("is-revealing");
+      void els.arena.offsetWidth;
+      els.arena.classList.add("is-revealing");
+    }
+
     els.resultOverlay.hidden = true;
     els.resultTie.hidden = true;
     els.resultImg.removeAttribute("src");
@@ -812,7 +825,7 @@
     const nextPlayable = Snap.getNextPlayable(next.bracket);
     let label;
     if (!nextPlayable) label = "Crown the champion";
-    else if (nextPlayable.roundIndex > match.roundIndex) label = "See the bracket";
+    else if (nextPlayable.roundIndex > match.roundIndex) label = "Next round";
     else label = "Next match";
     els.resultNextBtn.innerHTML = `<span>${label}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>`;
 
@@ -957,15 +970,6 @@
         await post("host/start-match", { roundIndex, matchIndex });
       } catch (err) {
         reportError(err, "Could not start that match.");
-      }
-    });
-
-    els.exitMatchBtn.addEventListener("click", async () => {
-      try {
-        Snap.Sound.play("click");
-        await post("host/cancel-match");
-      } catch (err) {
-        reportError(err, "Could not return to the bracket.");
       }
     });
 

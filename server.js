@@ -352,9 +352,11 @@ function buildBracket(room) {
   }
 
   room.bracket = { size, rounds, totalVotes: 0, createdAt: now() };
-  room.phase = "bracket";
   room.current = null;
   room.championPhotoId = null;
+  const nextMatch = getNextPlayable(room);
+  if (nextMatch) startMatch(room, nextMatch.roundIndex, nextMatch.matchIndex);
+  else room.phase = "champion";
 }
 
 function getNextPlayable(room) {
@@ -369,6 +371,18 @@ function getNextPlayable(room) {
     }
   }
   return null;
+}
+
+function startMatch(room, roundIndex, matchIndex) {
+  const match = room.bracket?.rounds?.[roundIndex]?.[matchIndex];
+  if (!match) return false;
+  match.votes = {};
+  match.winner = null;
+  match.winnerSide = null;
+  match.tiebreak = false;
+  room.phase = "match";
+  room.current = { roundIndex, matchIndex };
+  return true;
 }
 
 function getCurrentMatch(room) {
@@ -765,8 +779,6 @@ const actions = {
     const match = getCurrentMatch(room);
     if (!match || match.status === "done") fail(409, "This match has already been decided.");
     match.votes = {};
-    room.phase = "bracket";
-    room.current = null;
     broadcast(room);
     return { ok: true };
   },
@@ -825,7 +837,6 @@ const actions = {
     if (room.phase !== "match") fail(409, "No match is active.");
     const match = getCurrentMatch(room);
     if (!match || match.status !== "done") fail(409, "Reveal the winner first.");
-    const previousRound = room.current.roundIndex;
 
     const next = getNextPlayable(room);
     if (!next) {
@@ -836,19 +847,7 @@ const actions = {
       return { ok: true, phase: room.phase };
     }
 
-    if (next.roundIndex > previousRound) {
-      room.phase = "bracket";
-      room.current = null;
-      broadcast(room);
-      return { ok: true, phase: room.phase };
-    }
-
-    next.match.votes = {};
-    next.match.winner = null;
-    next.match.winnerSide = null;
-    next.match.tiebreak = false;
-    room.phase = "match";
-    room.current = { roundIndex: next.roundIndex, matchIndex: next.matchIndex };
+    startMatch(room, next.roundIndex, next.matchIndex);
     broadcast(room);
     return { ok: true, phase: room.phase };
   },

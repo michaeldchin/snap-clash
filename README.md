@@ -119,7 +119,9 @@ in once on the NAS with `docker login ghcr.io -u michaeldchin` using a PAT with
    Players can remove photos until they lock in.
 5. **Bracket time** — when the last player locks in, the server shuffles all
    photos into a randomized single-elimination bracket. Byes are added
-   automatically when the photo count isn’t a power of two.
+   automatically when the photo count isn’t a power of two. There is no bracket
+   overview screen: the first 1v1 starts immediately, and every photo stays
+   hidden until its matchup presents it.
 6. **Vote** — the host runs each matchup on the big screen. Players pick a
    winner from their phones:
    - With **3+ players**, anyone whose photo is in the current matchup sits that
@@ -149,7 +151,7 @@ in once on the NAS with `docker login ghcr.io -u michaeldchin` using a PAT with
 | --- | --- |
 | `server.js` | Zero-dependency HTTP + Server-Sent Events server; rooms, uploads, bracket engine, voting, image serving |
 | `shared.js` | Shared browser helpers: API wrapper, image compression, Web Audio sound engine, confetti, bracket utilities |
-| `index.html` / `styles.css` / `host.js` | Host big-screen UI: landing, lobby, upload wall, bracket, live match, result overlay, champion |
+| `index.html` / `styles.css` / `host.js` | Host big-screen UI: landing, lobby, hidden upload wall, live 1v1 match, result overlay, champion |
 | `play.html` / `player.css` / `player.js` | Phone controller UI: join, lobby, upload composer, waiting screen, voting, champion |
 | `favicon.svg` | Game logo |
 | `Dockerfile` / `compose.yaml` | Container image and NAS deployment |

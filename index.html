@@ -173,7 +173,7 @@
 
       <div class="upload-head">
         <h2>Everyone’s <span class="hl">finest work.</span></h2>
-        <p>Players add up to 3 photos on their phones — captions required. Lock in when done. The bracket builds automatically once everyone’s locked.</p>
+        <p>Players add up to 3 photos on their phones — captions required. Lock in when done. Photos stay hidden until their 1v1 matchup, and the first duel starts automatically once everyone’s locked.</p>
       </div>
 
       <div class="upload-layout">
@@ -186,7 +186,7 @@
         </section>
         <section class="panel upload-gallery-panel">
           <div class="panel-head">
-            <h3>Live photo wall</h3>
+            <h3>Hidden uploads</h3>
             <span class="pill-count" id="upload-photo-count">0 photos</span>
           </div>
           <div class="upload-gallery" id="upload-gallery"></div>
@@ -200,7 +200,7 @@
             <span id="upload-hint-sub">The bracket auto-builds when everyone locks in.</span>
           </div>
           <button class="btn btn-mega btn-yellow" id="build-bracket-btn" type="button" disabled>
-            <span>Build the bracket</span>
+            <span>Start the show</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
           </button>
         </div>
@@ -242,10 +242,7 @@
     <!-- ============ MATCH ============ -->
     <section id="screen-match" class="host-screen match-screen" aria-label="Head-to-head match" hidden>
       <div class="match-topbar">
-        <button class="btn btn-small btn-cream" id="exit-match-btn" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
-          <span>Back to bracket</span>
-        </button>
+        <span class="match-topbar-spacer" aria-hidden="true"></span>
         <div class="match-progress">
           <span class="round-pill" id="round-pill">Quarterfinals</span>
           <span class="match-count" id="match-progress-label">Match 1 of 7</span>

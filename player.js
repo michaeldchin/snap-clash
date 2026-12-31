@@ -506,12 +506,12 @@
 
   function renderWaiting(next, me) {
     const photoCount = Object.keys(next.photos).length;
-    els.waitKicker.textContent = "BRACKET’S SET";
+    els.waitKicker.textContent = "GET READY";
     els.waitTitle.textContent = "Look at the big screen!";
-    els.waitText.textContent = `The randomized bracket is locked: ${photoCount} photo${photoCount === 1 ? "" : "s"} from ${next.players.length} players. The host will start the next matchup.`;
+    els.waitText.textContent = `All ${photoCount} photo${photoCount === 1 ? "" : "s"} from ${next.players.length} players are locked in. The next 1v1 is about to be revealed.`;
     const ownPhotos = me.photoIds.map((id) => next.photos[id]).filter(Boolean);
-    els.waitMini.innerHTML = ownPhotos.map((photo) => `
-      <span class="p-wait-thumb"><img src="${Snap.esc(photo.url)}" alt="${Snap.esc(photo.caption)}"></span>`).join("");
+    els.waitMini.innerHTML = ownPhotos.map(() => `
+      <span class="p-wait-thumb p-wait-thumb-hidden" aria-hidden="true">?</span>`).join("");
   }
 
   /* ---------------------------------------------------------

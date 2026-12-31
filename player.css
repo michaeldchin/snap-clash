@@ -774,6 +774,16 @@ body.player-body::before {
   object-fit: cover;
 }
 
+.p-wait-thumb-hidden {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yellow);
+  font-family: var(--display);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
 /* ---------------------------------------------------------
    Voting
    --------------------------------------------------------- */
@@ -811,6 +821,14 @@ body.player-body::before {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.p-vote-options .p-vote-option:nth-child(1) {
+  animation: pVotePop 0.45s cubic-bezier(0.18, 0.9, 0.32, 1.25) backwards;
+}
+
+.p-vote-options .p-vote-option:nth-child(2) {
+  animation: pVotePop 0.45s cubic-bezier(0.18, 0.9, 0.32, 1.25) 0.55s backwards;
 }
 
 .p-vote-option {
@@ -1050,8 +1068,15 @@ body.player-body::before {
   to { opacity: 1; }
 }
 
+@keyframes pVotePop {
+  0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .p-screen:not([hidden]) { animation: none !important; }
+  .p-vote-options .p-vote-option { animation-delay: 0.01ms !important; }
   .orbit-ring,
   .orbit-phone,
   .orbit-star {
